@@ -13,10 +13,10 @@ async function generate() {
   const logoPath = path.join(root, 'public', 'Pause-Nigeria-Logo.png');
   const logoBuffer = await sharp(logoPath)
     .trim()
-    .resize(340, 340, { fit: 'inside' })
+    .resize(360, 360, { fit: 'inside' })
     .toBuffer();
 
-  // Build high-resolution SVG overlay for crisp vector rendering of text and graphics
+  // Build high-resolution SVG overlay without the AI-looking pill badge
   const svg = `
   <svg width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" xmlns="http://www.w3.org/2000/svg">
     <defs>
@@ -27,13 +27,13 @@ async function generate() {
       </linearGradient>
 
       <!-- Glow accents matching brand colors -->
-      <radialGradient id="glowOrange" cx="15%" cy="20%" r="55%">
-        <stop offset="0%" stop-color="#FF9416" stop-opacity="0.22" />
+      <radialGradient id="glowOrange" cx="15%" cy="25%" r="55%">
+        <stop offset="0%" stop-color="#FF9416" stop-opacity="0.20" />
         <stop offset="100%" stop-color="#FF9416" stop-opacity="0" />
       </radialGradient>
 
-      <radialGradient id="glowGreen" cx="85%" cy="80%" r="55%">
-        <stop offset="0%" stop-color="#355E3B" stop-opacity="0.28" />
+      <radialGradient id="glowGreen" cx="85%" cy="75%" r="55%">
+        <stop offset="0%" stop-color="#355E3B" stop-opacity="0.25" />
         <stop offset="100%" stop-color="#355E3B" stop-opacity="0" />
       </radialGradient>
 
@@ -52,47 +52,40 @@ async function generate() {
     <!-- Outer Frame Card -->
     <rect x="28" y="28" width="1144" height="574" rx="20" fill="none" stroke="rgba(255, 255, 255, 0.09)" stroke-width="1.5" />
 
-    <!-- Chapter Pill Badge -->
-    <rect x="80" y="76" width="370" height="38" rx="19" fill="rgba(53, 94, 59, 0.22)" stroke="#355E3B" stroke-width="1.2" />
-    <circle cx="98" cy="95" r="5" fill="#4ade80" />
-    <text x="114" y="100" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#86efac" letter-spacing="1.5">
-      NIGERIA CHAPTER · PAUSEAI GLOBAL
-    </text>
-
     <!-- Main Title -->
-    <text x="80" y="200" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="82" font-weight="900" letter-spacing="-1">
+    <text x="80" y="165" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="88" font-weight="900" letter-spacing="-1">
       <tspan fill="#FF9416">Pause</tspan><tspan fill="#FFFFFF">AI</tspan> <tspan fill="#38a169">Nigeria</tspan>
     </text>
 
     <!-- Headline -->
-    <text x="80" y="272" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="33" font-weight="700" fill="#F9FAFB">
+    <text x="80" y="250" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="36" font-weight="700" fill="#F9FAFB">
       Frontier AI must not be deployed
     </text>
-    <text x="80" y="318" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="33" font-weight="700" fill="#F9FAFB">
+    <text x="80" y="300" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="36" font-weight="700" fill="#F9FAFB">
       without democratic control.
     </text>
 
     <!-- Mission statement -->
-    <text x="80" y="380" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="21" font-weight="400" fill="#9CA3AF">
+    <text x="80" y="375" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="22" font-weight="400" fill="#9CA3AF">
       Mobilizing citizens, researchers, and policymakers for safe AI governance.
     </text>
 
-    <!-- Bottom Pill and Indicators -->
-    <g transform="translate(80, 480)">
+    <!-- Bottom Info -->
+    <g transform="translate(80, 475)">
       <!-- URL pill -->
       <rect x="0" y="0" width="160" height="46" rx="10" fill="#FF9416" />
       <text x="80" y="29" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="18" font-weight="800" fill="#000000" text-anchor="middle">
         pauseai.ng
       </text>
 
-      <text x="180" y="29" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="17" font-weight="500" fill="#6B7280">
-        First West Africa chapter of PauseAI
+      <text x="180" y="29" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="18" font-weight="500" fill="#9CA3AF">
+        First West Africa chapter of PauseAI Global
       </text>
     </g>
 
     <!-- Right side decorative circular glow behind logo -->
-    <circle cx="940" cy="315" r="180" fill="rgba(255, 255, 255, 0.03)" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1.5" />
-    <circle cx="940" cy="315" r="145" fill="rgba(255, 148, 22, 0.05)" />
+    <circle cx="935" cy="315" r="190" fill="rgba(255, 255, 255, 0.03)" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1.5" />
+    <circle cx="935" cy="315" r="150" fill="rgba(255, 148, 22, 0.05)" />
   </svg>
   `;
 
@@ -106,8 +99,8 @@ async function generate() {
     }
   }).composite([
     { input: Buffer.from(svg), top: 0, left: 0 },
-    // Place 340x340 logo centered on cx=940, cy=315 -> left = 940 - 170 = 770, top = 315 - 170 = 145
-    { input: logoBuffer, top: 145, left: 770 }
+    // 360x360 logo centered on cx=935, cy=315 -> left = 935 - 180 = 755, top = 315 - 180 = 135
+    { input: logoBuffer, top: 135, left: 755 }
   ]);
 
   const outputPaths = [

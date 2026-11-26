@@ -47,18 +47,30 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       <p>Fill out the form below to tell us how you want to help. We will connect you with people in your network and city who share your commitment to safe, democratically-governed AI.</p>
       <div class="join-embed card-root card-pad">
         <iframe
-          data-tally-src="https://tally.so/embed/wbGvKe?alignLeft=1&hideTitle=1&transparentBackground=1&dynamicHeight=1"
-          width="100%"
-          height="282"
-          frameborder="0"
-          marginheight="0"
-          marginwidth="0"
-          title="Tally Form"
-          allowfullscreen
-          sandbox="allow-forms allow-modals allow-orientation-lock allow-pointer-lock allow-popups allow-popups-to-escape-sandbox allow-presentation allow-same-origin allow-scripts allow-top-navigation"
+          id="onboarding-iframe"
+          src="https://pauseai.info/embed/onboarding-form?country=Nigeria&source=pauseai.ng"
+          referrerpolicy="no-referrer-when-downgrade"
+          style="width: 100%; border: none;"
+          title="PauseAI Volunteer Onboarding Form"
         ></iframe>
       </div>
-      <script src="https://tally.so/widgets/embed.js"></script>
+
+      <script is:inline>
+        function resizePauseAIEmbed(iframe) {
+          if (!iframe) return;
+          window.addEventListener('message', (event) => {
+            if (event.origin !== 'https://pauseai.info') return;
+            // Only this iframe's messages, so two embeds on one page don't resize each other.
+            if (event.source !== iframe.contentWindow) return;
+            if (event.data?.type !== 'pauseai-embed-resize' && typeof event.data?.height !== 'number') return;
+            const height = event.data.height;
+            if (!Number.isFinite(height) || height <= 0) return;
+            iframe.style.height = height + 'px';
+          });
+        }
+
+        resizePauseAIEmbed(document.getElementById('onboarding-iframe'));
+      </script>
 
       <article class="card-root card-pad whatsapp-cta">
         <h3>Join our WhatsApp community</h3>
@@ -162,6 +174,7 @@ Sincerely,
     width: 100%;
     border: 0;
     display: block;
+    min-height: 520px;
   }
   .whatsapp-cta {
     margin-top: var(--space-2);
